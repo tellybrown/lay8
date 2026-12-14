@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!eight.cpp
+!eight.py
+!job.py
+!test_codec.py
+!inference/
+!inference/*.py
+!inference/rank8.cpp
+!benchmarks/
+!benchmarks/*.py

@@ -1,0 +1,413 @@
+{
+  "model": "Qwen3.8-27B text inference",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "settings": {
+    "batch_size": 1,
+    "sampling": "greedy",
+    "thinking": false,
+    "warmup_token_limit": 3,
+    "followup_token_limit": 8,
+    "context_reuse": "The follow-up reuses the actual attention and recurrent cache from warm-up.",
+    "gpu_weight_budget_gib": 10.0,
+    "host_weight_budget_gib": 30.0
+  },
+  "timing_notes": {
+    "prefill": "Forward pass over new prompt tokens, ending at first generated token.",
+    "decode": "One forward pass per subsequent generated token, including the stop token if emitted.",
+    "file_weight_read": "File bytes requested and application read time. The operating system may cache reads.",
+    "host_to_gpu_and_linear": "CUDA-event timing windows on the inference stream. These are diagnostic windows and should not be added to wall time.",
+    "load": "Model and weights loaded before generation, including packed index construction or preparation of the dense temporary file."
+  },
+  "environment_observations": {
+    "bf16_process_swap_kib_observed_during_followup": 1786112,
+    "trial_order": [
+      "packed",
+      "bf16"
+    ],
+    "trials_per_format": 1
+  },
+  "summary": {
+    "packed": {
+      "model_load_s": 474.5497543030069,
+      "tokenizer_load_s": 2.3279983119864482,
+      "host_weight_gib": 28.223502472043037,
+      "gpu_weight_gib": 9.999989003874362,
+      "file_backed_weight_gib": 0.0,
+      "peak_pytorch_cuda_gib": 10.30080270767212,
+      "warmup": {
+        "prompt_tokens_processed": 32,
+        "prior_cache_tokens": 0,
+        "prompt_preparation_s": 0.04015368199907243,
+        "prefill_to_first_token_s": 35.73512608802412,
+        "decode_steps": 1,
+        "decode_s": 6.3285033970023505,
+        "decode_seconds_per_step": 6.3285033970023505,
+        "generation_s": 42.06362948502647,
+        "file_weight_read_gib": 0.0,
+        "file_weight_read_s": 0.0,
+        "host_to_gpu_gib": 56.447004944086075,
+        "host_to_gpu_s": 19.170390322968363,
+        "linear_cuda_s": 13.49393056609668,
+        "reply": "OK"
+      },
+      "followup": {
+        "prompt_tokens_processed": 29,
+        "prior_cache_tokens": 33,
+        "prompt_preparation_s": 0.028944882011273876,
+        "prefill_to_first_token_s": 14.772622290009167,
+        "decode_steps": 5,
+        "decode_s": 38.813078289997065,
+        "decode_seconds_per_step": 7.762615657999413,
+        "generation_s": 53.58570058000623,
+        "file_weight_read_gib": 0.0,
+        "file_weight_read_s": 0.0,
+        "host_to_gpu_gib": 169.34101483225822,
+        "host_to_gpu_s": 41.3097399983108,
+        "linear_cuda_s": 9.786259422829374,
+        "reply": "ORBIT-47"
+      }
+    },
+    "bf16": {
+      "model_load_s": 678.9635460980062,
+      "tokenizer_load_s": 1.1918531939736567,
+      "host_weight_gib": 30.0,
+      "gpu_weight_gib": 9.999587059020996,
+      "file_backed_weight_gib": 10.098114013671875,
+      "peak_pytorch_cuda_gib": 10.327608585357666,
+      "warmup": {
+        "prompt_tokens_processed": 32,
+        "prior_cache_tokens": 0,
+        "prompt_preparation_s": 1.9881279039836954,
+        "prefill_to_first_token_s": 49.92287602700526,
+        "decode_steps": 1,
+        "decode_s": 61.48112152700196,
+        "decode_seconds_per_step": 61.48112152700196,
+        "generation_s": 111.40399755400722,
+        "file_weight_read_gib": 20.19622802734375,
+        "file_weight_read_s": 48.636527432710864,
+        "host_to_gpu_gib": 80.19622802734375,
+        "host_to_gpu_s": 33.87067282728851,
+        "linear_cuda_s": 2.360443728454411,
+        "reply": "OK"
+      },
+      "followup": {
+        "prompt_tokens_processed": 29,
+        "prior_cache_tokens": 33,
+        "prompt_preparation_s": 0.65575145999901,
+        "prefill_to_first_token_s": 208.596358048002,
+        "decode_steps": 5,
+        "decode_s": 619.2835885030509,
+        "decode_seconds_per_step": 123.85671770061018,
+        "generation_s": 827.8799465510529,
+        "file_weight_read_gib": 60.58868408203125,
+        "file_weight_read_s": 85.20825798797887,
+        "host_to_gpu_gib": 240.58868408203125,
+        "host_to_gpu_s": 682.3744534555226,
+        "linear_cuda_s": 4.56986029221816,
+        "reply": "ORBIT-47"
+      }
+    }
+  },
+  "runs": [
+    {
+      "format": "packed",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "model_load_s": 474.5497543030069,
+      "tokenizer_load_s": 2.3279983119864482,
+      "configured_gpu_budget_gib": 10.0,
+      "configured_host_budget_gib": 30.0,
+      "peak_pytorch_cuda_gib": 10.30080270767212,
+      "host_weight_gib": 28.223502472043037,
+      "gpu_weight_gib": 9.999989003874362,
+      "dense_weight_gib": 50.09770107269287,
+      "packed_matrices": 498,
+      "file_weight_gib": 0.0,
+      "warmup": {
+        "prompt": "Remember this locker code for my next message: ORBIT-47. Reply only with OK.",
+        "tokenize_s": 0.04015368199907243,
+        "reply": "OK",
+        "prior_cache_tokens": 0,
+        "first_token_s": 35.73512608802412,
+        "decode_s": 6.3285033970023505,
+        "steps": [
+          {
+            "wall_s": 35.73512608802412,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 13.562885136961937,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 13.094957605265082,
+            "major_page_faults": 246,
+            "step": "prefill",
+            "input_tokens": 32,
+            "token_id": 3793,
+            "token": "OK"
+          },
+          {
+            "wall_s": 6.3285033970023505,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 5.607505186006427,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.39897296083159745,
+            "major_page_faults": 18,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 248046,
+            "token": "<|im_end|>"
+          }
+        ],
+        "token_ids": [
+          3793,
+          248046
+        ]
+      },
+      "followup": {
+        "prompt": "What locker code did I give you? Reply with the exact code only.",
+        "tokenize_s": 0.028944882011273876,
+        "reply": "ORBIT-47",
+        "prior_cache_tokens": 33,
+        "first_token_s": 14.772622290009167,
+        "decode_s": 38.813078289997065,
+        "steps": [
+          {
+            "wall_s": 14.772622290009167,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 7.152650769144296,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 7.12964777366072,
+            "major_page_faults": 37,
+            "step": "prefill",
+            "input_tokens": 29,
+            "token_id": 842,
+            "token": "OR"
+          },
+          {
+            "wall_s": 9.342160807020264,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 8.312742959827185,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.5355805432470515,
+            "major_page_faults": 0,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 20279,
+            "token": "BIT"
+          },
+          {
+            "wall_s": 11.06985075501143,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 9.700383783221245,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.7411295382548123,
+            "major_page_faults": 0,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 12,
+            "token": "-"
+          },
+          {
+            "wall_s": 5.6645820809935685,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 4.965543375015259,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.42314886376820504,
+            "major_page_faults": 11,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 19,
+            "token": "4"
+          },
+          {
+            "wall_s": 6.3733137999952305,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 5.611944067895412,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.47674956813361496,
+            "major_page_faults": 0,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 22,
+            "token": "7"
+          },
+          {
+            "wall_s": 6.363170846976573,
+            "weight_file_read_s": 0.0,
+            "weight_file_bytes": 0,
+            "host_to_gpu_s": 5.566475043207407,
+            "host_to_gpu_bytes": 30304755024,
+            "linear_cuda_s": 0.4800031357649714,
+            "major_page_faults": 0,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 248046,
+            "token": "<|im_end|>"
+          }
+        ],
+        "token_ids": [
+          842,
+          20279,
+          12,
+          19,
+          22,
+          248046
+        ]
+      }
+    },
+    {
+      "format": "bf16",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "model_load_s": 678.9635460980062,
+      "tokenizer_load_s": 1.1918531939736567,
+      "configured_gpu_budget_gib": 10.0,
+      "configured_host_budget_gib": 30.0,
+      "peak_pytorch_cuda_gib": 10.327608585357666,
+      "host_weight_gib": 30.0,
+      "gpu_weight_gib": 9.999587059020996,
+      "dense_weight_gib": 50.09770107269287,
+      "file_weight_gib": 10.098114013671875,
+      "file_staging_s": 175.2509303939296,
+      "warmup": {
+        "prompt": "Remember this locker code for my next message: ORBIT-47. Reply only with OK.",
+        "tokenize_s": 1.9881279039836954,
+        "reply": "OK",
+        "prior_cache_tokens": 0,
+        "first_token_s": 49.92287602700526,
+        "decode_s": 61.48112152700196,
+        "steps": [
+          {
+            "wall_s": 49.92287602700526,
+            "weight_file_read_s": 21.748571056843502,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 13.780369727551937,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 1.6992685271697119,
+            "major_page_faults": 1183,
+            "step": "prefill",
+            "input_tokens": 32,
+            "token_id": 3793,
+            "token": "OK"
+          },
+          {
+            "wall_s": 61.48112152700196,
+            "weight_file_read_s": 26.88795637586736,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 20.09030309973657,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 0.6611752012846991,
+            "major_page_faults": 107,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 248046,
+            "token": "<|im_end|>"
+          }
+        ],
+        "token_ids": [
+          3793,
+          248046
+        ]
+      },
+      "followup": {
+        "prompt": "What locker code did I give you? Reply with the exact code only.",
+        "tokenize_s": 0.65575145999901,
+        "reply": "ORBIT-47",
+        "prior_cache_tokens": 33,
+        "first_token_s": 208.596358048002,
+        "decode_s": 619.2835885030509,
+        "steps": [
+          {
+            "wall_s": 208.596358048002,
+            "weight_file_read_s": 15.40024370708852,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 181.62727351954578,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 1.1283653157921507,
+            "major_page_faults": 1952,
+            "step": "prefill",
+            "input_tokens": 29,
+            "token_id": 842,
+            "token": "OR"
+          },
+          {
+            "wall_s": 69.31465544801904,
+            "weight_file_read_s": 12.915702813712414,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 47.457462968602776,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 0.7615007347855717,
+            "major_page_faults": 797,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 20279,
+            "token": "BIT"
+          },
+          {
+            "wall_s": 196.87810728800832,
+            "weight_file_read_s": 14.633455594303086,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 171.89441104584932,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 1.007571842859965,
+            "major_page_faults": 1538,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 12,
+            "token": "-"
+          },
+          {
+            "wall_s": 146.88776555799996,
+            "weight_file_read_s": 11.700182516942732,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 126.11035982003808,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 0.6233808639631606,
+            "major_page_faults": 929,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 19,
+            "token": "4"
+          },
+          {
+            "wall_s": 106.07953116402496,
+            "weight_file_read_s": 13.29472174696275,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 83.75265985861421,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 0.5476085765887984,
+            "major_page_faults": 1337,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 22,
+            "token": "7"
+          },
+          {
+            "wall_s": 100.12352904499858,
+            "weight_file_read_s": 17.263951608969364,
+            "weight_file_bytes": 10842767360,
+            "host_to_gpu_s": 71.53228624287247,
+            "host_to_gpu_bytes": 43055022080,
+            "linear_cuda_s": 0.5014329582285136,
+            "major_page_faults": 1094,
+            "step": "decode",
+            "input_tokens": 1,
+            "token_id": 248046,
+            "token": "<|im_end|>"
+          }
+        ],
+        "token_ids": [
+          842,
+          20279,
+          12,
+          19,
+          22,
+          248046
+        ]
+      }
+    }
+  ]
+}
